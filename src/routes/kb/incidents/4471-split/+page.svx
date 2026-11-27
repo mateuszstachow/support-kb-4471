@@ -4,7 +4,7 @@ title: '#4471 · three problems, not one'
 owner: mateuszstachow
 status: closed
 reviewed: 2026-11-27
-signature: mateuszstachow
+signature: 'v1.eyJzdWIiOiIxNjc3MCIsImF1ZCI6ImNoYWxsZW5nZTp3aGF0LWl0LXNob3dzIiwiaWF0IjoxNzk1Nzg5NDE0LCJleHAiOjE3OTU4NzU4MTR9.xK_jOkiLsfb7ocxof0fGmp0fo-cZEb9uuuTcnovc5Xo'
 ---
 
 <script>
