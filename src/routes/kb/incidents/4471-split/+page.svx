@@ -2,7 +2,7 @@
 layout: runbook
 title: '#4471 · three problems, not one'
 owner: mateuszstachow
-status: open
+status: closed
 reviewed: 2026-11-27
 signature: mateuszstachow
 ---
@@ -16,14 +16,27 @@ signature: mateuszstachow
   const issues = { parser: `${repo}/1`, hint: `${repo}/2`, 'one-day-move': `${repo}/3` };
 </script>
 
-[#4471](/kb/incidents/4471) says "known, one issue, one fix queued". It was merged by subject line
+[#4471](/kb/incidents/4471) said "known, one issue, one fix queued". It was merged by subject line
 ([decision 0001](/kb/decisions/0001-dedupe-by-subject)), and the subjects match because every
 reporter says the same thing: wrong day. Read by tenant, by booking form and by what the body
-says, the ticket holds three problems. One queued fix closes only the first.
+says, the ticket held three problems. One fix closed only the first.
 
 <Callout kind="warn">
-Not one issue. Three problems, three tickets. The parser fix alone leaves the other two open.
+Not one issue. Three problems, three tickets. #4471 closed on 5 October: the parser is fixed,
+the hint won't be fixed, and the one-day move got no decision.
 </Callout>
+
+## Where it ended
+
+Engineering closed #4471 on 5 October.
+
+| problem | outcome | ticket |
+| --- | --- | --- |
+| `parser` | fixed: `fix(dates): parse dd/mm for eu locales` | closed, completed |
+| `hint` | won't fix: the booking-v3 form was retired | closed, not planned |
+| `one-day-move` | no decision in the engineering update | closed, not planned |
+
+If one-day moves keep coming in, reopen its ticket: it is not the parser.
 
 ## The split
 
@@ -36,18 +49,18 @@ above is computed from `reports-4471.json` at render time.
 
 **`parser`: the shared parser reads dates month first.** Every tenant on file writes the day
 first, so day and month swap: "Booked for 2 December. The invite says 12 February." This is the
-problem #4471 names, and the queued fix is for it.
+problem #4471 names. Fixed 5 October.
 
 **`hint`: booking-v3 prints `MM/DD/YYYY` under its date field.** People on a day-first tenant
 type what the hint tells them, month first, and the form reads it the tenant's way. Only form
-reports from tenants on booking-v3. Fixing the parser does not touch this: the hint is wrong,
-not the parse. The #4471 page already showed this row as "no ticket of its own".
+reports from tenants on booking-v3. The parser fix does not touch this: the hint is wrong,
+not the parse. Won't fix: booking-v3 is retired. The #4471 page already showed this row as "no ticket of its own".
 
 **`one-day-move`: the date moves by one day, it does not flip.** "Invite says Tuesday 12 May.
 Calendar says Monday 11 May." "Client in Lisbon got Tuesday. Client in Toronto got Monday."
 "Every booking in June is one day off." No day and month swap fits these. The desk already read
 them as a one-day move (`desk-notes.json`) but filed them under `parser` by tenant. They look
-like a time zone or day-boundary bug.
+like a time zone or day-boundary bug. The engineering update does not mention them.
 
 ## How to tell them apart
 
